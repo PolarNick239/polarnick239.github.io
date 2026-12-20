@@ -35,7 +35,7 @@
     .paper { background: var(--ochre); border-color: var(--ochre); color: #181c16; text-decoration: none; padding-inline: 22px; }
     .paper small { color: inherit; }
     .paper:hover { background: #edc786; }
-    :focus-visible, .compare:focus-within { outline: 2px solid var(--ochre); outline-offset: 4px; }
+    :focus-visible, .compare:has(input:focus-visible) .divider::after { outline: 2px solid var(--ochre); outline-offset: 4px; }
     h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.02em; }
     section { margin-top: 28px; }
     p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
