@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Out-of-Core Photo-Consistent Texturing with Robust Outlier Filtering · 3DV 2027</title>
+  <meta name="description" content="Nikolai Poliarnyi and Sergey Shulman present a scalable multi-view texturing method that reduces artifacts from moving objects and inaccurate geometry.">
+  <link rel="canonical" href="https://polarnick.com/ooc-texturing/">
+  <meta name="citation_title" content="Out-of-Core Photo-Consistent Texturing with Robust Outlier Filtering">
+  <meta name="citation_author" content="Poliarnyi, Nikolai">
+  <meta name="citation_author" content="Shulman, Sergey">
+  <meta name="citation_conference_title" content="International Conference on 3D Vision (3DV) 2027">
+  <meta name="citation_pdf_url" content="https://polarnick.com/ooc-texturing/ooc-texturing-2027.pdf">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #ede9df; --muted: #c8c9bc; --ochre: #dfb46e; --edge: #414640;
+      background: #141817; color: var(--ink); font-family: system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1100px; margin: auto; padding: 0 24px 64px; }
+    header { padding: clamp(32px, 5vw, 58px) 0 32px; border-bottom: 1px solid var(--edge); }
+    .venue { color: var(--ochre); font-size: 12px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: clamp(30px, 4.3vw, 47px); line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; margin: 16px 0 22px; }
+    .authors, .resources, .resource { display: flex; flex-wrap: wrap; align-items: center; }
+    .authors { gap: 6px 24px; font-size: 17px; color: var(--muted); }
+    .authors a { color: #e5be78; text-decoration: none; text-underline-offset: 4px; }
+    .authors a:hover { text-decoration: underline; }
+    .authors span { border-left: 1px solid var(--edge); padding-left: 24px; }
+    .resources { gap: 12px; margin-top: 28px; }
+    .resource { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; border: 1px solid var(--edge); border-radius: 8px; min-height: 58px; font-size: 15px; font-weight: 650; line-height: 1.25; color: var(--muted); }
+    .resource small { display: block; font-size: 12px; font-weight: 400; margin-top: 2px; color: #adb2a5; }
+    .resource svg { flex: none; width: 20px; height: 20px; }
+    .paper { background: var(--ochre); border-color: var(--ochre); color: #181c16; text-decoration: none; padding-inline: 22px; }
+    .paper small { color: inherit; }
+    .paper:hover { background: #edc786; }
+    :focus-visible, .compare:focus-within { outline: 2px solid var(--ochre); outline-offset: 4px; }
+    h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.02em; }
+    section { margin-top: 28px; }
+    p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
+    .comparison { position: relative; }
+    .controls { position: absolute; inset: 14px 14px auto; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); align-items: start; gap: 12px; pointer-events: none; }
+    .method, button { pointer-events: auto; display: flex; align-items: center; justify-content: center; background: #141817e6; border: 1px solid #ede9df52; border-radius: 8px; font: 600 14px/1.3 system-ui, sans-serif; min-height: 42px; cursor: pointer; }
+    .method { position: relative; max-width: 100%; justify-self: start; gap: 12px; padding: 7px 14px; }
+    .method:last-child { justify-self: end; }
+    .method::after { content: ''; width: 7px; height: 7px; flex: none; border: solid var(--ochre); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 16px system-ui, sans-serif; }
+    button { color: var(--ochre); }
+    .method:hover, .method:focus-within, button:hover { border-color: var(--ochre); }
+    .compare { --split: 50%; position: relative; overflow: hidden; border-radius: 12px; background: #202622; aspect-ratio: 48 / 19; }
+    .compare img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #left-image { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .divider { position: absolute; inset: 0 auto 0 var(--split); width: 2px; transform: translateX(-50%); background: var(--ochre); box-shadow: 0 0 6px #0006; }
+    .divider::after { content: '‹ ›'; white-space: pre; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font: bold 23px/42px system-ui; width: 42px; border-radius: 50%; background: var(--ochre); color: #181c16; box-shadow: 0 1px 9px #0005; }
+    input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+    @media (max-width: 760px) {
+      main { padding-inline: 16px; }
+      .authors { gap: 6px 16px; font-size: 16px; }
+      .authors span { flex-basis: 100%; border: none; padding: 0; }
+      .resources { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .resource { font-size: 14px; padding: 9px; gap: 7px; }
+      p { font-size: 16px; }
+      .controls { inset: 7px 7px auto; gap: 5px; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); }
+      .method, button { min-height: 36px; }
+      .method { font-size: 12px; padding: 6px 8px; gap: 6px; overflow-wrap: anywhere; }
+      .compare { aspect-ratio: 1.4; }
+    }
+    @media (max-width: 370px) { .resources { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="venue">Accepted at 3DV 2027</div>
+      <h1>Out-of-Core Photo-Consistent Texturing with Robust Outlier Filtering</h1>
+      <div class="authors">
+        <a href="https://orcid.org/0000-0003-4471-0648">Nikolai Poliarnyi</a>
+        <a href="https://orcid.org/0000-0001-8714-0046">Sergey Shulman</a>
+        <span>Agisoft LLC</span>
+      </div>
+      <nav class="resources" aria-label="Paper and resources">
+        <a class="resource paper" href="ooc-texturing-2027.pdf">
+          <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h9l5 5v13H2zM11 1v5h5M5 10h8M5 14h6"/></svg>
+          <span>Read paper<small>PDF · 13 MB</small></span>
+        </a>
+        <span class="resource" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h14v14H7zM3 7v14h14M10 8h8m-8 4h6"/></svg>
+          <span>Supplementary<small>Coming soon</small></span>
+        </span>
+        <span class="resource" aria-disabled="true">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>Evaluation scripts<small>Coming soon</small></span>
+        </span>
+        <span class="resource" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 4.7 18 4.7 18 0V5M3 12c0 4.7 18 4.7 18 0"/></svg>
+          <span>Datasets<small>Coming soon</small></span>
+        </span>
+      </nav>
+    </header>
+    <section class="comparison" aria-label="Interactive comparison of GL3D City, held-out view 220">
+      <div class="controls">
+        <label class="method">
+          <span aria-hidden="true"></span>
+          <select id="left" aria-label="Left method">
+            <option value="realityscan">RealityScan v2.0.1 Mosaicing based</option>
+            <option value="dronesplat">DroneSplat 3DGS (Jiadong Tang et al.)</option>
+            <option value="waechter">MVS-Texturing (Waechter et al.)</option>
+            <option value="metashape">Metashape v2.3.0 Mosaic blending</option>
+            <option value="without-pc" selected>Ours without photo-consistency filter</option>
+            <option value="with-pc">Ours (Metashape v2.3.2 Natural blending)</option>
+          </select>
+        </label>
+        <button type="button" aria-label="Swap left and right methods" title="Swap sides">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>
+        </button>
+        <label class="method">
+          <span aria-hidden="true"></span>
+          <select id="right" aria-label="Right method"></select>
+        </label>
+      </div>
+      <div class="compare">
+        <img id="right-image" src="city-with-pc.webp" alt="Right: Ours (Metashape v2.3.2 Natural blending)">
+        <img id="left-image" src="city-without-pc.webp" alt="Left: Ours without photo-consistency filter">
+        <span class="divider" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Percentage of the view covered by the left method">
+      </div>
+    </section>
+    <section>
+      <h2>Abstract</h2>
+      <p>Large-scale photogrammetric reconstructions often suffer from texture outliers caused by transient objects (cars, pedestrians, tourists) and geometric inaccuracies (e.g., vegetation projected onto static surfaces). We present an out-of-core texturing framework featuring a novel photo-consistency-based outlier filtering method. Our approach performs semantic-agnostic outlier filtering with a primary focus on strong ghost suppression, optimizes view assignment in a memory-bounded formulation, and applies multi-band texture blending to preserve detail while maintaining a smooth appearance. The pipeline is designed for bounded RAM/VRAM usage and cluster execution. Experiments on city-scale and cultural heritage datasets show substantially cleaner textures for cars, pedestrians, and vegetation-related reprojection artifacts, with competitive PSNR/SSIM and improved LPIPS/GMSD on re-rendered held-out views.</p>
+    </section>
+  </main>
+  <script>
+    const left = document.querySelector('#left');
+    const right = document.querySelector('#right');
+    for (const option of left.options) right.add(new Option(option.text, option.value));
+    right.value = 'with-pc';
+    function updateMethod(select) {
+      const image = document.getElementById(select.id + '-image');
+      select.previousElementSibling.textContent = select.selectedOptions[0].text;
+      image.src = `city-${select.value}.webp`;
+      image.alt = `${select.id === 'left' ? 'Left' : 'Right'}: ${select.selectedOptions[0].text}`;
+    }
+    for (const select of [left, right]) {
+      updateMethod(select);
+      select.addEventListener('change', () => updateMethod(select));
+    }
+    document.querySelector('.controls button').addEventListener('click', () => {
+      [left.value, right.value] = [right.value, left.value];
+      updateMethod(left);
+      updateMethod(right);
+    });
+    const slider = document.querySelector('.compare input');
+    const updateSplit = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
+    slider.addEventListener('input', updateSplit);
+    updateSplit();
+  </script>
+</body>
+</html>
