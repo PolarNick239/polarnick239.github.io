@@ -12,149 +12,308 @@
   <meta name="citation_conference_title" content="International Conference on 3D Vision (3DV) 2027">
   <meta name="citation_pdf_url" content="https://polarnick.com/ooc-texturing/ooc-texturing-2027.pdf">
   <style>
+    @font-face {
+      font-family: 'Source Sans 3'; font-weight: 200 900; font-display: swap;
+      src: url('fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+    }
     :root {
-      color-scheme: dark;
-      --ink: #ede9df; --muted: #c8c9bc; --ochre: #dfb46e; --edge: #414640;
-      background: #141817; color: var(--ink); font-family: system-ui, sans-serif;
+      --ink: #1f2429; --muted: #515755; --link: #164d9f; --line: #c2c7c7;
+      --sans: 'Source Sans 3', sans-serif;
+      color-scheme: light; color: var(--ink); background: white;
+      font: 17px/1.42 Georgia, 'Times New Roman', serif;
+      text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { max-width: 1100px; margin: auto; padding: 0 24px 64px; }
-    header { padding: clamp(32px, 5vw, 58px) 0 32px; border-bottom: 1px solid var(--edge); }
-    .venue { color: var(--ochre); font-size: 12px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { font-size: clamp(30px, 4.3vw, 47px); line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; margin: 16px 0 22px; }
-    .authors, .resources, .resource { display: flex; flex-wrap: wrap; align-items: center; }
-    .authors { gap: 6px 24px; font-size: 17px; color: var(--muted); }
-    .authors a { color: #e5be78; text-decoration: none; text-underline-offset: 4px; }
-    .authors a:hover { text-decoration: underline; }
-    .authors span { border-left: 1px solid var(--edge); padding-left: 24px; }
-    .resources { gap: 12px; margin-top: 28px; }
-    .resource { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; border: 1px solid var(--edge); border-radius: 8px; min-height: 58px; font-size: 15px; font-weight: 650; line-height: 1.25; color: var(--muted); }
-    .resource small { display: block; font-size: 12px; font-weight: 400; margin-top: 2px; color: #adb2a5; }
-    .resource svg { flex: none; width: 20px; height: 20px; }
-    .paper { background: var(--ochre); border-color: var(--ochre); color: #181c16; text-decoration: none; padding-inline: 22px; }
-    .paper small { color: inherit; }
-    .paper:hover { background: #edc786; }
-    :focus-visible, .compare:has(input:focus-visible) .divider::after { outline: 2px solid var(--ochre); outline-offset: 4px; }
-    h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.02em; }
-    section { margin-top: 28px; }
-    p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
-    .comparison { position: relative; -webkit-user-select: none; user-select: none; }
-    .controls { position: absolute; inset: 14px 14px auto; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); align-items: start; gap: 12px; pointer-events: none; }
-    .method, button { pointer-events: auto; display: flex; align-items: center; justify-content: center; background: #141817e6; border: 1px solid #ede9df52; border-radius: 8px; font: 600 14px/1.3 system-ui, sans-serif; min-height: 42px; cursor: pointer; }
-    .method { position: relative; max-width: 100%; justify-self: start; gap: 12px; padding: 7px 14px; }
-    .method:last-child { justify-self: end; }
-    .method::after { content: ''; width: 7px; height: 7px; flex: none; border: solid var(--ochre); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-    select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 16px system-ui, sans-serif; }
-    button { color: var(--ochre); }
-    .method:hover, .method:focus-within, button:hover { border-color: var(--ochre); }
-    .compare { --split: 50%; position: relative; overflow: hidden; border-radius: 12px; background: #202622; aspect-ratio: 48 / 19; }
-    .compare img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    #left-image { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-    .divider { position: absolute; inset: 0 auto 0 var(--split); width: 2px; transform: translateX(-50%); background: var(--ochre); box-shadow: 0 0 6px #0006; }
-    .divider::after { content: '‹ ›'; white-space: pre; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font: bold 23px/42px system-ui; width: 42px; border-radius: 50%; background: var(--ochre); color: #181c16; box-shadow: 0 1px 9px #0005; }
-    input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-    @media (max-width: 760px) {
-      main { padding-inline: 16px; }
-      .authors { gap: 6px 16px; font-size: 16px; }
-      .authors span { flex-basis: 100%; border: none; padding: 0; }
-      .resources { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      .resource { font-size: 14px; padding: 9px; gap: 7px; }
-      p { font-size: 16px; }
-      .controls { inset: 7px 7px auto; gap: 5px; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); }
-      .method, button { min-height: 36px; }
-      .method { font-size: 12px; padding: 6px 8px; gap: 6px; overflow-wrap: anywhere; }
-      .compare { aspect-ratio: 1.4; }
+    body, h1, h2, p { margin: 0; }
+    main { width: min(90%, 1220px); margin: auto; padding: clamp(32px, 5vw, 75px) 0 64px; }
+    img, svg { display: block; }
+    a, button { color: var(--link); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    button, select { font: inherit; cursor: pointer; }
+    button { border: none; background: none; padding: 0; }
+    a:hover, button:hover { color: var(--ink); }
+    a:focus-visible, button:focus-visible, .method:has(select:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    header { margin-bottom: 40px; }
+    h1 { font-size: clamp(38px, 3.8vw, 56px); font-weight: normal; line-height: 1.15; letter-spacing: -.035em; max-width: 38ch; text-wrap: balance; }
+    h1 span, .authors a, .abstract span, .release span { white-space: nowrap; }
+    .citation, .authors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .citation { margin-top: 19px; column-gap: 25px; }
+    .authors span, .release { color: var(--muted); }
+    .paperbody { display: grid; grid-template-columns: 37% minmax(0, 1fr); gap: min(4vw, 80px); }
+    h2 { font-size: 19px; line-height: 1.2; margin-bottom: 8px; }
+    .abstract p { line-height: 1.64; text-wrap: pretty; max-width: 67ch; }
+    .abstract button[aria-pressed=true] { background: #e5efff; }
+    .download { display: flex; align-items: center; gap: 18px; margin-top: 28px; font-family: var(--sans); }
+    .cover { flex: none; width: 85px; }
+    .cover img { width: 100%; height: auto; border: 1px solid var(--line); }
+    .cover:hover img { border-color: var(--link); }
+    .pdf { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; font-size: 18px; font-weight: 600; }
+    .pdf small { font-size: .84em; font-weight: 400; }
+    .release { margin-top: 4px; font-size: 16px; line-height: 1.5; }
+
+    .comparison { position: sticky; top: 30px; align-self: start; -webkit-user-select: none; user-select: none; }
+    .compare { --split: 50%; position: relative; overflow: hidden; aspect-ratio: 1.7; background: #484944; }
+    .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .comparison[data-scene=citywall] img { object-position: 50% 35%; }
+    #left-image { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .compare input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+    .divider { position: absolute; inset: 0 auto 0 var(--split); width: 2px; transform: translateX(-50%); background: white; box-shadow: 0 0 1px #111; pointer-events: none; }
+    .divider svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 39px; height: 39px; padding: 7px; border-radius: 50%; background: white; color: #191918; }
+    .compare input:focus-visible + .divider svg { outline: 2px solid white; outline-offset: 4px; box-shadow: 0 0 0 4px #111; }
+    .controls { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 5px; font: 500 16px/1.24 var(--sans); }
+    .method { position: relative; display: flex; align-items: center; justify-self: start; max-width: 100%; min-height: 42px; gap: 10px; }
+    .method:last-child { justify-self: end; text-align: right; }
+    .method::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translate(-2px, -2px) rotate(45deg); margin-left: 3px; }
+    .method:hover span { text-decoration: underline; text-underline-offset: .22em; }
+    select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; }
+    .swap { display: grid; place-items: center; min-height: 44px; }
+    .view-options { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-style: italic; }
+    .examples button { font-size: 16px; min-height: 38px; }
+    .examples button[aria-pressed=true] { color: var(--ink); text-decoration: none; }
+    .fullscreen { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; font: 16px/1.2 var(--sans); white-space: nowrap; text-decoration: none; }
+    .fullscreen:hover { text-decoration: underline; }
+    .fullscreen .collapse, .expanded .fullscreen .expand { display: none; }
+    .expanded .fullscreen .collapse { display: block; }
+
+    /* Fit the entire source crop, with the slider confined to the image, not the letterbox. */
+    html:has(.expanded) { overflow: hidden; }
+    .comparison.expanded {
+      --ink: #f5f5f5; --link: #b7d4ff; --line: #44484e; --ratio: 1.7;
+      position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; height: 100dvh;
+      background: #101214; color: var(--ink);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
-    @media (max-width: 370px) { .resources { grid-template-columns: 1fr; } }
+    .expanded[data-scene=city] { --ratio: 1920 / 760; }
+    .expanded[data-scene=citywall] { --ratio: 1920 / 1277; }
+    .expanded .stage { display: grid; place-items: center; container-type: size; min-height: 0; width: 100%; aspect-ratio: var(--ratio); }
+    .expanded .compare { width: 100%; height: 100%; background: transparent; }
+    .expanded .compare img { object-fit: contain; object-position: center; }
+    @supports (width: 1cqh) {
+      .expanded .compare { width: min(100%, calc(100cqh * var(--ratio))); height: auto; aspect-ratio: var(--ratio); }
+    }
+    .expanded .controls, .expanded .view-options { flex: none; width: min(100% - 24px, 1220px); margin: 0 auto; padding: 2px 0; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 1120px) {
+      .paperbody { grid-template-columns: 40% minmax(0, 1fr); gap: 3vw; }
+      .abstract p { font-size: 16px; }
+      .compare { aspect-ratio: 1.35; }
+      .controls, .release { font-size: 14px; }
+      .download { gap: 10px; }
+      .cover { width: 63px; }
+      .pdf { font-size: 16px; }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      main { width: auto; margin: 0 clamp(16px, 4.4vw, 27px); padding: 25px 0 40px; }
+      header { margin-bottom: 23px; }
+      h1 { font-size: clamp(32px, 6.4vw, 45px); }
+      .citation { margin-top: 16px; }
+      .authors { gap: 4px 16px; }
+      .paperbody { display: flex; flex-direction: column; gap: 22px; }
+      .comparison { position: static; align-self: stretch; order: -1; }
+      .compare { aspect-ratio: 1.7; }
+      .divider svg { width: 33px; height: 33px; padding: 6px; }
+      .controls { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 5px; align-items: start; }
+      .method { gap: 5px; min-height: 44px; padding-block: 6px; overflow-wrap: anywhere; }
+      .method::after { width: 6px; height: 6px; }
+      .swap { align-self: center; }
+      .view-options { margin-top: 5px; padding-top: 4px; }
+      .examples { gap: 0 12px; }
+      .examples, .examples button { font-size: 15px; }
+      .download { margin-top: 15px; gap: 18px; }
+      .cover { width: 80px; }
+      .pdf { font-size: 18px; }
+      .release { font-size: 16px; }
+    }
+    @media (max-width: 560px), (min-width: 761px) and (max-width: 960px) {
+      .fullscreen span { display: none; }
+      .examples { gap: 0 10px; }
+    }
+    @media (max-width: 430px) { .examples span { display: none; } }
+    @media (max-width: 390px) {
+      .authors { column-gap: 12px; }
+      .download { align-items: start; }
+      .pdf { font-size: 16px; gap: 6px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <div class="venue">Accepted at 3DV 2027</div>
-      <h1>Out-of-Core Photo-Consistent Texturing with Robust Outlier Filtering</h1>
-      <div class="authors">
-        <a href="https://orcid.org/0000-0003-4471-0648">Nikolai Poliarnyi</a>
-        <a href="https://orcid.org/0000-0001-8714-0046">Sergey Shulman</a>
-        <span>Agisoft LLC</span>
+      <h1>Out-of-Core <span>Photo-Consistent</span> Texturing with Robust <span>Outlier Filtering</span></h1>
+      <div class="citation">
+        <div class="authors">
+          <a href="https://orcid.org/0000-0003-4471-0648">Nikolai Poliarnyi</a>
+          <a href="https://orcid.org/0000-0001-8714-0046">Sergey Shulman</a>
+          <span>Agisoft LLC</span>
+        </div>
+        <em>Accepted at 3DV 2027</em>
+        <a href="ooc-texturing-2027.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
       </div>
-      <nav class="resources" aria-label="Paper and resources">
-        <a class="resource paper" href="ooc-texturing-2027.pdf">
-          <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h9l5 5v13H2zM11 1v5h5M5 10h8M5 14h6"/></svg>
-          <span>Read paper<small>PDF · 13 MB</small></span>
-        </a>
-        <span class="resource" aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h14v14H7zM3 7v14h14M10 8h8m-8 4h6"/></svg>
-          <span>Supplementary<small>Coming soon</small></span>
-        </span>
-        <span class="resource" aria-disabled="true">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span>Evaluation scripts<small>Coming soon</small></span>
-        </span>
-        <span class="resource" aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 4.7 18 4.7 18 0V5M3 12c0 4.7 18 4.7 18 0"/></svg>
-          <span>Datasets<small>Coming soon</small></span>
-        </span>
-      </nav>
     </header>
-    <section class="comparison" aria-label="Interactive comparison of GL3D City, held-out view 220">
-      <div class="controls">
-        <label class="method">
-          <span aria-hidden="true"></span>
-          <select id="left" aria-label="Left method">
-            <option value="realityscan">RealityScan v2.0.1 Mosaicing based</option>
-            <option value="dronesplat">DroneSplat 3DGS (Jiadong Tang et al.)</option>
-            <option value="waechter">MVS-Texturing (Waechter et al.)</option>
-            <option value="metashape">Metashape v2.3.0 Mosaic blending</option>
-            <option value="with-pc">Ours (Metashape v2.3.2 Natural blending)</option>
-            <option value="without-pc" selected>Ours without photo-consistency filter</option>
-          </select>
-        </label>
-        <button type="button" aria-label="Swap left and right methods" title="Swap sides">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>
-        </button>
-        <label class="method">
-          <span aria-hidden="true"></span>
-          <select id="right" aria-label="Right method"></select>
-        </label>
+    <div class="paperbody">
+      <div>
+        <section class="abstract">
+          <h2>Abstract</h2>
+          <p>Large-scale photogrammetric reconstructions often suffer from texture outliers caused by transient objects <span>(<button type="button" data-pick="city" aria-pressed="true" title="Show City">cars</button>,</span> <span><button type="button" data-pick="citywall" aria-pressed="false" title="Show Citywall">pedestrians</button>,</span> tourists) and geometric inaccuracies (e.g., <button type="button" data-pick="palace" aria-pressed="false" title="Show Palace">vegetation</button> projected onto static surfaces). We present an out-of-core texturing framework featuring a novel photo-consistency-based outlier filtering method. Our approach performs semantic-agnostic outlier filtering with a primary focus on strong ghost suppression, optimizes view assignment in a memory-bounded formulation, and applies multi-band texture blending to preserve detail while maintaining a smooth appearance. The pipeline is designed for bounded RAM/VRAM usage and cluster execution. Experiments on <button type="button" data-pick="dortmund" aria-pressed="false" title="Show Dortmund">city-scale</button> and cultural heritage datasets show substantially cleaner textures for cars, pedestrians, and vegetation-related reprojection artifacts, with competitive PSNR/SSIM and improved LPIPS/GMSD on re-rendered held-out views.</p>
+        </section>
+        <div class="download">
+          <a class="cover" href="ooc-texturing-2027.pdf" target="_blank" rel="noopener"><img loading="lazy" src="paper.webp" width="470" height="608" alt="Read the paper, draft PDF"></a>
+          <div>
+            <a class="pdf" href="ooc-texturing-2027.pdf" target="_blank" rel="noopener">Read paper <small>PDF · 13 MB</small></a>
+            <p class="release">Supplementary material, evaluation scripts and datasets <span>coming soon.</span></p>
+          </div>
+        </div>
       </div>
-      <div class="compare">
-        <img id="right-image" src="city-with-pc.webp" alt="Right: Ours (Metashape v2.3.2 Natural blending)">
-        <img id="left-image" src="city-without-pc.webp" alt="Left: Ours without photo-consistency filter">
-        <span class="divider" aria-hidden="true"></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Percentage of the view covered by the left method">
-      </div>
-    </section>
-    <section>
-      <h2>Abstract</h2>
-      <p>Large-scale photogrammetric reconstructions often suffer from texture outliers caused by transient objects (cars, pedestrians, tourists) and geometric inaccuracies (e.g., vegetation projected onto static surfaces). We present an out-of-core texturing framework featuring a novel photo-consistency-based outlier filtering method. Our approach performs semantic-agnostic outlier filtering with a primary focus on strong ghost suppression, optimizes view assignment in a memory-bounded formulation, and applies multi-band texture blending to preserve detail while maintaining a smooth appearance. The pipeline is designed for bounded RAM/VRAM usage and cluster execution. Experiments on city-scale and cultural heritage datasets show substantially cleaner textures for cars, pedestrians, and vegetation-related reprojection artifacts, with competitive PSNR/SSIM and improved LPIPS/GMSD on re-rendered held-out views.</p>
-    </section>
+      <section class="comparison" aria-label="Interactive rendering comparison" data-scene="city">
+        <div class="stage">
+          <div class="compare">
+            <img id="right-image" src="city-with-pc.webp" alt="Right: Ours (Metashape v2.3.2 Natural blending), City">
+            <img id="left-image" src="city-without-pc.webp" alt="Left: Ours without photo-consistency filter, City">
+            <input type="range" min="0" max="100" value="50" aria-label="Percentage of the view covered by the left method">
+            <span class="divider" aria-hidden="true"><svg viewBox="0 0 25 18"><path d="M8 3 2 9l6 6m9-12 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="method">
+            <span aria-hidden="true">Ours without photo-consistency filter</span>
+            <select id="left" aria-label="Left method">
+              <option value="held-out">Held-out photo</option>
+              <option value="realityscan">RealityScan v2.0.1 Mosaicing based</option>
+              <option value="dronesplat">DroneSplat 3DGS (Jiadong Tang et al.)</option>
+              <option value="waechter">MVS-Texturing (Waechter et al.)</option>
+              <option value="metashape">Metashape v2.3.0 Mosaic blending</option>
+              <option value="with-pc">Ours (Metashape v2.3.2 Natural blending)</option>
+              <option value="without-pc" selected>Ours without photo-consistency filter</option>
+            </select>
+          </label>
+          <button type="button" class="swap" aria-label="Swap left and right methods" title="Swap sides">
+            <svg width="26" height="22" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7h24l-5-5M28 17H4l5 5"/></svg>
+          </button>
+          <label class="method">
+            <span aria-hidden="true">Ours (Metashape v2.3.2 Natural blending)</span>
+            <select id="right" aria-label="Right method"></select>
+          </label>
+        </div>
+        <div class="view-options">
+          <div class="examples" role="group" aria-label="Choose an example">
+            <span>Examples:</span>
+            <button type="button" data-pick="city" aria-pressed="true">City</button>
+            <button type="button" data-pick="citywall" aria-pressed="false">Citywall</button>
+            <button type="button" data-pick="palace" aria-pressed="false">Palace</button>
+            <button type="button" data-pick="dortmund" aria-pressed="false">Dortmund</button>
+          </div>
+          <button type="button" class="fullscreen" aria-label="Full screen" title="Full screen">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path class="expand" d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/>
+              <path class="collapse" d="M8 2v6H2m10-6v6h6m0 4h-6v6M2 12h6v6"/>
+            </svg>
+            <span>Full screen</span>
+          </button>
+        </div>
+        <span class="sr" role="status"></span>
+      </section>
+    </div>
   </main>
   <script>
+    const comparison = document.querySelector('.comparison');
+    const picks = document.querySelectorAll('[data-pick]');
+    const views = {
+      city: { label: 'City, view 00220', droneSplat: true },
+      citywall: { label: 'Citywall, view 00562', droneSplat: true },
+      palace: { label: 'Palace, view 00403', droneSplat: false },
+      dortmund: { label: 'Dortmund, view 01258', droneSplat: false }
+    };
     const left = document.querySelector('#left');
     const right = document.querySelector('#right');
-    for (const option of left.options) right.add(new Option(option.text, option.value));
-    right.value = 'with-pc';
-    function updateMethod(select) {
-      const image = document.getElementById(select.id + '-image');
-      select.previousElementSibling.textContent = select.selectedOptions[0].text;
-      image.src = `city-${select.value}.webp`;
-      image.alt = `${select.id === 'left' ? 'Left' : 'Right'}: ${select.selectedOptions[0].text}`;
+    const methods = Array.from(left.options);
+    const preferred = { left: 'without-pc', right: 'with-pc' };
+
+    function showScene(scene) {
+      comparison.dataset.scene = scene;
+      for (const pick of picks) pick.setAttribute('aria-pressed', pick.dataset.pick === scene);
+      const available = methods.filter(option => option.value !== 'dronesplat' || views[scene].droneSplat);
+      for (const select of [left, right]) {
+        select.replaceChildren(...available.map(option => option.cloneNode(true)));
+        select.value = preferred[select.id];
+        // Temporarily substitute an available method, restoring DroneSplat when returning.
+        if (!select.value) {
+          const other = preferred[select === left ? 'right' : 'left'];
+          select.value = other === 'without-pc' || (other === 'dronesplat' && select === right) ? 'with-pc' : 'without-pc';
+        }
+      }
+      updateComparison();
+    }
+
+    function updateComparison() {
+      const scene = comparison.dataset.scene;
+      for (const select of [left, right]) {
+        const image = document.getElementById(select.id + '-image');
+        const label = select.selectedOptions[0].text;
+        select.previousElementSibling.textContent = label;
+        const file = `${scene}-${select.value}.webp`;
+        if (image.getAttribute('src') !== file) image.src = file;
+        image.alt = `${select === left ? 'Left' : 'Right'}: ${label}, ${views[scene].label}`;
+      }
+      comparison.querySelector('[role=status]').textContent =
+        `${views[scene].label}. Left: ${left.selectedOptions[0].text}. Right: ${right.selectedOptions[0].text}.`;
     }
     for (const select of [left, right]) {
-      updateMethod(select);
-      select.addEventListener('change', () => updateMethod(select));
+      select.addEventListener('change', () => {
+        preferred[select.id] = select.value;
+        updateComparison();
+      });
     }
-    document.querySelector('.controls button').addEventListener('click', () => {
+    document.querySelector('.swap').addEventListener('click', () => {
       [left.value, right.value] = [right.value, left.value];
-      updateMethod(left);
-      updateMethod(right);
+      [preferred.left, preferred.right] = [preferred.right, preferred.left];
+      updateComparison();
     });
+    for (const button of picks) {
+      button.addEventListener('click', () => {
+        showScene(button.dataset.pick);
+        if (button.closest('.abstract')) comparison.scrollIntoView({ block: 'nearest' });
+      });
+    }
+    showScene(comparison.dataset.scene);
     const slider = document.querySelector('.compare input');
     const updateSplit = () => slider.parentElement.style.setProperty('--split', slider.value + '%');
     slider.addEventListener('input', updateSplit);
     updateSplit();
+
+    const fullscreen = comparison.querySelector('.fullscreen');
+    function setExpanded(expanded) {
+      comparison.classList.toggle('expanded', expanded);
+      const label = expanded ? 'Exit full screen' : 'Full screen';
+      fullscreen.title = label;
+      fullscreen.setAttribute('aria-label', label);
+      fullscreen.querySelector('span').textContent = label;
+      // Keep the background out of the tab order in the in-page fallback as well.
+      document.querySelector('header').inert = expanded;
+      comparison.previousElementSibling.inert = expanded;
+      (expanded ? slider : fullscreen).focus({ preventScroll: true });
+    }
+    document.addEventListener('fullscreenchange', () => setExpanded(document.fullscreenElement === comparison));
+    fullscreen.addEventListener('click', async () => {
+      if (document.fullscreenElement === comparison) return document.exitFullscreen();
+      if (comparison.classList.contains('expanded')) return setExpanded(false);
+      if (document.fullscreenEnabled && comparison.requestFullscreen) {
+        try {
+          await comparison.requestFullscreen();
+          return;
+        } catch { /* Embedded browsers can deny fullscreen even when the API is present. */ }
+      }
+      setExpanded(true);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && comparison.classList.contains('expanded')) {
+        event.preventDefault();
+        fullscreen.click();
+      }
+    });
   </script>
 </body>
 </html>
